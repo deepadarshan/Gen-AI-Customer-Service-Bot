@@ -1,0 +1,8 @@
+{
+  "name": "AI Knowledge Assistant",
+  "description": "Multi-feature NLP and Computer Vision platform featuring dynamic knowledge base ingestion, image analysis, MedQuAD medical retrieval, arXiv research search, sentiment analysis, and multilingual chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,26 @@
+test_query,expected_prompt,is_out_of_scope
+"Do you provide any virtual internship?","Do you provide any virtual internship?",false
+"Can I pay in monthly installments or EMI?","Do we have an EMI option?",false
+"Does Power BI work on Apple MacBook laptops?","Does Power BI work in Mac OS/Ubuntu?",false
+"I have never done coding before in my life. Can I take this course?","I have never done programming in my life. Can I take this course?",false
+"Will this course guarantee that I get placed in a job?","Will this course guarantee me a job?",false
+"Do I get lifetime access to the courses once bought?","Does this bootcamp have lifetime access?",false
+"How many months will it take to finish the bootcamp?","What is the duration of this bootcamp? How long will it last?",false
+"Can I do this while working a full time 9 to 5 job?","Can I attend this bootcamp while working full time?",false
+"Do you provide placement or job assistance with resume prep?","Do you provide any job assistance?",false
+"What are the laptop prerequisites for taking this course?","Is there any prerequisite for taking this course?",false
+"Can I add this project to my resume?","Can I add this course to my resume?",false
+"How can I ask doubts or get support when I am stuck?","How can I contact the instructors for any doubts/support?",false
+"What if I do not like the bootcamp? Can I get a refund?","What if I don’t like this bootcamp?",false
+"Is Tableau better than Power BI for data analytics?","Power BI or Tableau which one is better?",false
+"Why is the SUM formula in Excel returning an error?","Why SUM() function not working in my Excel?",false
+"How do I use VLOOKUP in Excel when it shows zero?","I have a doubt regarding Vlookup() giving zero values in Exercise-3.",false
+"What is the difference between a Data Analyst and a Business Analyst?","What is the difference between Business Analyst Vs Data Analyst",false
+"What is a foreign key in SQL databases?","Can you explain me more about the foreign key?",false
+"Why is my date format showing error in sales analytics?","In sales analytics chapter , when creating pivot table a blank column is getting added. How to solve this?",false
+"How do I practice and master SQL queries?","How do become good and comfortable with SQL?",false
+"Who won the cricket world cup yesterday?","",true
+"What is the weather in New York today?","",true
+"Can you write a poem about artificial intelligence?","",true
+"How do I cook Italian chicken pasta?","",true
+"What is the current stock price of Tesla?","",true
