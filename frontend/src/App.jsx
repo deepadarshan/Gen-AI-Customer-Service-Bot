@@ -7,6 +7,7 @@ function App() {
   // ── System State ────────────────────────────────────────
   const [status, setStatus] = useState(null)
   const [exampleQuestions, setExampleQuestions] = useState([])
+  const [faqEntries, setFaqEntries] = useState([])
   const [threshold, setThreshold] = useState(0.28)
   const [topK, setTopK] = useState(4)
   const [isRebuilding, setIsRebuilding] = useState(false)
@@ -40,6 +41,11 @@ function App() {
     fetch(`${API_BASE}/example-questions`)
       .then(r => r.json())
       .then(data => setExampleQuestions(data.questions || []))
+      .catch(() => {})
+
+    fetch(`${API_BASE}/dataset`)
+      .then(r => r.json())
+      .then(data => setFaqEntries(data.entries || []))
       .catch(() => {})
   }, [])
 
@@ -157,7 +163,9 @@ function App() {
         <h3>System Status</h3>
         <div className={`status-badge ${status?.is_online ? 'online' : 'offline'}`}>
           <span className={`status-dot ${status?.is_online ? 'online' : 'offline'}`}></span>
-          {status?.is_online ? 'Online (OpenAI RAG)' : 'Offline (TF-IDF Fallback)'}
+          {status?.is_online
+            ? `Online (${status?.provider === 'groq' ? 'Groq' : 'OpenAI'} RAG)`
+            : 'Offline (TF-IDF Fallback)'}
         </div>
 
         {/* Metrics */}
@@ -236,17 +244,23 @@ function App() {
 
         <hr className="divider" />
 
-        {/* Example Questions */}
-        <h3>💡 Try These Questions</h3>
-        {exampleQuestions.map((q, i) => (
-          <button
-            key={i}
-            className="example-btn"
-            onClick={() => sendMessage(q)}
-          >
-            {q}
-          </button>
-        ))}
+        {/* All 76 Frequently Asked Questions */}
+        <h3>💡 Frequently Asked Questions ({faqEntries.length || exampleQuestions.length})</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '340px', overflowY: 'auto', paddingRight: '4px' }}>
+          {(faqEntries.length > 0
+            ? faqEntries.map((entry, i) => ({ label: `${i + 1}. ${entry.prompt}`, query: entry.prompt }))
+            : exampleQuestions.map((q, i) => ({ label: `${i + 1}. ${q}`, query: q }))
+          ).map((item, i) => (
+            <button
+              key={i}
+              className="example-btn"
+              onClick={() => sendMessage(item.query)}
+              title={item.query}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </aside>
 
       {/* ═══════════════ MAIN AREA ═══════════════ */}

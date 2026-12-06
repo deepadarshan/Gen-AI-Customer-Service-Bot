@@ -1,6 +1,12 @@
+import re
 from typing import List, Dict, Any, Tuple
 from bot import config
 from bot.knowledge_base import KnowledgeBase
+
+
+def _normalize_text(text: str) -> str:
+    """Lowercase and strip punctuation for exact/near-exact FAQ matching."""
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
 
 
 class Retriever:
@@ -33,6 +39,21 @@ class Retriever:
 
         if not matches:
             return [], False
+
+        norm_query = _normalize_text(query)
+        q_tokens = set(norm_query.split())
+
+        for match in matches:
+            norm_prompt = _normalize_text(match["prompt"])
+            if norm_query and norm_query == norm_prompt:
+                match["score"] = 1.0
+            elif q_tokens and norm_prompt:
+                p_tokens = set(norm_prompt.split())
+                overlap = len(q_tokens & p_tokens) / max(len(q_tokens | p_tokens), 1)
+                if overlap >= 0.80:
+                    match["score"] = max(match["score"], 0.92)
+
+        matches.sort(key=lambda x: x["score"], reverse=True)
 
         best_score = matches[0]["score"]
         is_confident = best_score >= threshold

@@ -23,15 +23,14 @@ def test_chat_engine_groq_pipeline():
 
     engine = ChatEngine(kb)
 
-    # 1. Test in-scope query
-    stream_gen, sources, rewritten, score = engine.execute_rag_pipeline("Do you provide virtual internships?")
+    # 1. Test in-scope query with rich FAQ response
+    stream_gen, sources, rewritten, score = engine.execute_rag_pipeline("Can I use Power BI on Mac?")
     assert len(sources) > 0
     assert score > 0.20
-    
+
     full_response = "".join(list(stream_gen))
     assert len(full_response) > 10
-    # Should contain relevant answer info
-    assert "internship" in full_response.lower() or "nullclass" in full_response.lower()
+    assert "windows" in full_response.lower() or "power bi" in full_response.lower()
 
     # 2. Test out-of-scope query triggers fallback
     stream_oos, sources_oos, _, _ = engine.execute_rag_pipeline("Who won the FIFA world cup in 1994?")
